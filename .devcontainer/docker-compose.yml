@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+
+  ###
+  # Sonargraph Linux/X11 for arm64/
+  sonargraph:
+    tty: true
+    # Build a multiplatform container with buildx and push it manually
+    # image: sonargraph:0.01 
+    build:
+      context: .
+      dockerfile: sonargraph.dockerfile
+      # the env variables are resolved 
+      # from .env file in .devcontainer
+      args:
+        HELLO_USER: ${HELLO_USER:-}
+        HELLO_PASS: ${HELLO_PASS:-}
+        CODEBASE: ${CODEBASE:-/tmp}
+    environment:
+      CODEBASE: ${CODEBASE:-/tmp}
+    volumes:
+      - ..:/workspace/sonargraph:cached
+      - ${CODEBASE}:/workspace/codebase:cached

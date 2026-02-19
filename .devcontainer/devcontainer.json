@@ -1,0 +1,21 @@
+{
+    "name": "Linux ARM X11 SonarGraph",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "sonargraph",
+    "postCreateCommand": "./.devcontainer/x11setup.sh",
+    "workspaceFolder": "/workspace/sonargraph",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode-remote.remote-containers",
+                "ms-python.python",
+                "ms-python.debugpy",
+                "ms-python.vscode-pylance",
+                "ms-python.isort",
+                "ms-python.black-formatter",
+                "neo4j-extensions.neo4j-for-vscode",
+                "tintinweb.graphviz-interactive-preview"
+            ]
+        }
+    }
+}
